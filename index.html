@@ -1,0 +1,28 @@
+<!doctype html>
+<html>
+  <body>
+    <input id="a" type="number" placeholder="a">
+    <select id="op">
+      <option>+</option><option>-</option><option>*</option><option>/</option>
+    </select>
+    <input id="b" type="number" placeholder="b">
+    <button onclick="calc()">=</button>
+    <span id="res"></span>
+
+    <script>
+      function calc(){
+        const a = parseFloat(document.getElementById('a').value);
+        const b = parseFloat(document.getElementById('b').value);
+        const op = document.getElementById('op').value;
+        let r = "Erro";
+        if(!isNaN(a) && !isNaN(b)){
+          if(op==="+") r=a+b;
+          else if(op==="-") r=a-b;
+          else if(op==="*") r=a*b;
+          else if(op==="/") r=b!==0 ? a/b : "Erro: /0";
+        }
+        document.getElementById('res').textContent = r;
+      }
+    </script>
+  </body>
+</html>
